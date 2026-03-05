@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Click Me 🎁</title>
+  <style>
+    :root { font-family: system-ui, Arial, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b1220; color: #eaf0ff; }
+    .card {
+      width: min(720px, 92vw);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.35);
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { margin: 0 0 14px; line-height: 1.5; color: rgba(234,240,255,0.86); }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      background: #6ee7ff;
+      color: #06101a;
+    }
+    button.secondary { background: rgba(255,255,255,0.12); color: #eaf0ff; border: 1px solid rgba(255,255,255,0.18); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .gameBox {
+      margin-top: 14px;
+      height: 260px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px dashed rgba(255,255,255,0.18);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .target {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      background: #a78bfa;
+      color: #0b1220;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transform: translate(-50%, -50%);
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    .embedWrap {
+      margin-top: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.2);
+    }
+
+    .hint {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    .toggle {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    input[type="checkbox"] { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- INTRO -->
+    <section id="intro" class="screen active">
+      <h1>Hey you 👋</h1>
+      <p>
+        This is a tiny “thank you” experience.  
+        Start with a short game, and you’ll unlock a prize 🎶
+      </p>
+
+      <div class="row" style="margin-bottom:10px;">
+        <span class="toggle">
+          <input id="soundToggle" type="checkbox" checked />
+          <label for="soundToggle">Sound effects</label>
+        </span>
+      </div>
+
+      <div class="row">
+        <button id="startBtn">Start</button>
+
+      </div>
+
+      <p class="hint">Tip: Sound starts after your first click (browser rule).</p>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" class="screen">
+      <h1>Mini Game: Catch 7 Stars ⭐</h1>
+      <p>Click the star as fast as you can. After 7 clicks, your prize unlocks.</p>
+
+      <div class="row">
+        <span class="pill">Score: <b id="score">0</b>/7</span>
+        <span class="pill">Time: <b id="time">0.0</b>s</span>
+      </div>
+
+      <div class="gameBox" id="gameBox" aria-label="Game area">
+        <!-- target injected here -->
+      </div>
+
+      <div class="row" style="margin-top: 14px;">
+        <button id="resetBtn" class="secondary">Reset</button>
+        <button id="finishBtn" disabled>Finish & See Prize</button>
+      </div>
+    </section>
+
+    <!-- PRIZE -->
+    <section id="prize" class="screen">
+      <h1>🎁 Prize Unlocked!</h1>
+      <p>
+        This song is for you. Thank you for everything.  
+        Press play and enjoy. 🎶
+      </p>
+
+      <div class="embedWrap">
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4WgViu9gw3qYOr3iF9OuLG?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+<a target="_blank" rel="noreferrer"
+   href="https://open.spotify.com/track/4WgViu9gw3qYOr3iF9OuLG?si=7b40a787f1db48e4"
+   style="display:inline-block;margin-top:12px;padding:12px 16px;border-radius:12px;background:#22c55e;color:#04110a;text-decoration:none;font-weight:800;">
+  Open in Spotify (Full Song)
+</a>
+      <div class="row" style="margin-top: 14px;">
+        <button id="playAgainBtn" class="secondary">Play Again</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Confetti lib -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // -------------------------
+    // Screen router
+    // -------------------------
+    const screens = {
+      intro: document.getElementById('intro'),
+      game: document.getElementById('game'),
+      prize: document.getElementById('prize')
+    };
+
+    function show(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+    }
+
+    // -------------------------
+    // Elements
+    // -------------------------
+    const startBtn = document.getElementById('startBtn');
+    const skipBtn = document.getElementById('skipBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const finishBtn = document.getElementById('finishBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    const scoreEl = document.getElementById('score');
+    const timeEl = document.getElementById('time');
+    const gameBox = document.getElementById('gameBox');
+
+    const soundToggle = document.getElementById('soundToggle');
+
+    // -------------------------
+    // Sound effects (no files)
+    // WebAudio beeps
+    // -------------------------
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!soundToggle.checked) return null;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function beep({ freq = 600, duration = 0.06, type = 'sine', gain = 0.05 } = {}) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.value = gain;
+
+      o.connect(g);
+      g.connect(ctx.destination);
+
+      const now = ctx.currentTime;
+      o.start(now);
+      o.stop(now + duration);
+
+      // quick fade to avoid clicks
+      g.gain.setValueAtTime(gain, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    }
+
+    function sfxClick() {
+      beep({ freq: 780, duration: 0.05, type: 'triangle', gain: 0.04 });
+    }
+
+    function sfxSuccess() {
+      // small "win" melody
+      beep({ freq: 523.25, duration: 0.07, type: 'sine', gain: 0.05 }); // C5
+      setTimeout(() => beep({ freq: 659.25, duration: 0.07, type: 'sine', gain: 0.05 }), 90);  // E5
+      setTimeout(() => beep({ freq: 783.99, duration: 0.09, type: 'sine', gain: 0.06 }), 180); // G5
+    }
+
+    // -------------------------
+    // Game state
+    // -------------------------
+    const GOAL = 7;
+    let score = 0;
+    let startTime = null;
+    let timerId = null;
+    let targetEl = null;
+
+    function rand(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function placeTarget() {
+      if (!targetEl) {
+        targetEl = document.createElement('div');
+        targetEl.className = 'target';
+        targetEl.textContent = '⭐';
+        targetEl.setAttribute('role', 'button');
+        targetEl.setAttribute('aria-label', 'Star target');
+        gameBox.appendChild(targetEl);
+
+        targetEl.addEventListener('click', () => {
+          if (startTime === null) startGameTimer();
+
+          sfxClick();
+
+          score++;
+          scoreEl.textContent = score;
+
+          if (score >= GOAL) {
+            finishBtn.disabled = false;
+
+            // celebratory target
+            targetEl.textContent = '🎉';
+            targetEl.style.background = '#22c55e';
+            targetEl.style.cursor = 'default';
+            targetEl.style.pointerEvents = 'none';
+
+            stopTimer();
+            sfxSuccess();
+
+            // auto-show prize after a short moment (optional)
+            setTimeout(() => unlockPrize(), 450);
+            return;
+          }
+
+          // move to a new random position
+          const rect = gameBox.getBoundingClientRect();
+          const x = rand(40, rect.width - 40);
+          const y = rand(40, rect.height - 40);
+          targetEl.style.left = x + 'px';
+          targetEl.style.top = y + 'px';
+        });
+      }
+
+      // initial placement
+      const rect = gameBox.getBoundingClientRect();
+      targetEl.style.left = rand(40, rect.width - 40) + 'px';
+      targetEl.style.top  = rand(40, rect.height - 40) + 'px';
+    }
+
+    function startGameTimer() {
+      startTime = performance.now();
+      timerId = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        timeEl.textContent = elapsed.toFixed(1);
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+    }
+
+    function resetGame() {
+      score = 0;
+      scoreEl.textContent = '0';
+      timeEl.textContent = '0.0';
+      finishBtn.disabled = true;
+      stopTimer();
+      startTime = null;
+
+      if (targetEl) {
+        targetEl.remove();
+        targetEl = null;
+      }
+      placeTarget();
+    }
+
+    function unlockPrize() {
+      show('prize');
+
+      // confetti burst
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 130, spread: 90, origin: { y: 0.65 } });
+        setTimeout(() => confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } }), 220);
+      }
+    }
+
+    // -------------------------
+    // Events
+    // -------------------------
+    startBtn.addEventListener('click', () => {
+      ensureAudio(); // unlock audio on user gesture
+      show('game');
+      setTimeout(resetGame, 50);
+    });
+
+    skipBtn.addEventListener('click', () => {
+      ensureAudio();
+      unlockPrize();
+    });
+
+    resetBtn.addEventListener('click', resetGame);
+
+    finishBtn.addEventListener('click', unlockPrize);
+
+    playAgainBtn.addEventListener('click', () => {
+      show('game');
+      setTimeout(resetGame, 50);
+    });
+
+    // reposition on resize
+    window.addEventListener('resize', () => {
+      if (screens.game.classList.contains('active')) {
+        setTimeout(() => {
+          if (targetEl && score < GOAL) placeTarget();
+        }, 50);
+      }
+    });
+  </script>
+</body>
+</html>
